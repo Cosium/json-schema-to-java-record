@@ -44,10 +44,8 @@ public class AnnotationProcessor extends AbstractLoggingProcessor {
 
     Set<Command> commands =
         roundEnv.getElementsAnnotatedWith(GenerateRecordsFromJsonSchemas.class).stream()
-            .map(
-                element ->
-                    new Command(
-                        element, element.getAnnotation(GenerateRecordsFromJsonSchemas.class)))
+            .map(element ->
+                new Command(element, element.getAnnotation(GenerateRecordsFromJsonSchemas.class)))
             .filter(Predicate.not(processedCommands::contains))
             .collect(Collectors.toUnmodifiableSet());
 

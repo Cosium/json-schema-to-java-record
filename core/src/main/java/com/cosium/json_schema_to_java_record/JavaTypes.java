@@ -97,13 +97,12 @@ class JavaTypes implements AutoCloseable {
 
     CodeBlock classBySchemaIdFieldEntries =
         classNameBySchemaId.entrySet().stream()
-            .map(
-                schemaIdToClassName ->
-                    CodeBlock.of(
-                        "$T.entry($S,$T.class)",
-                        Map.class,
-                        schemaIdToClassName.getKey(),
-                        schemaIdToClassName.getValue()))
+            .map(schemaIdToClassName ->
+                CodeBlock.of(
+                    "$T.entry($S,$T.class)",
+                    Map.class,
+                    schemaIdToClassName.getKey(),
+                    schemaIdToClassName.getValue()))
             .collect(CodeBlock.joining(","));
 
     FieldSpec classBySchemaIdField =
